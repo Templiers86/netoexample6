@@ -22,47 +22,50 @@ public class Main {
 
             }
 
-                int operation = Integer.parseInt(input);
-                switch (operation) {
-                    case 1:
-                        System.out.println("Введите сумму дохода:");
-                        String moneyStr = scanner.nextLine();
-                        int money = Integer.parseInt(moneyStr);
-                        earnings += money;
-                        break;
+            int operation = Integer.parseInt(input);
+            switch (operation) {
+                case 1:
+                    System.out.println("Введите сумму дохода:");
+                    String moneyStr = scanner.nextLine();
+                    int money = Integer.parseInt(moneyStr);
+                    earnings += money;
+                    break;
 
-                    case 2:
-                        System.out.println("Введите сумму расхода:");
-                        String conStr = scanner.nextLine();
-                        int con = Integer.parseInt(conStr);
-                        spending += con;
-                        break;
+                case 2:
+                    System.out.println("Введите сумму расхода:");
+                    String conStr = scanner.nextLine();
+                    int con = Integer.parseInt(conStr);
+                    spending += con;
+                    break;
 
-                    case 3:
-                        int tax = taxEarningsMinusSpendings(earnings, spending);
-                        int other = calculateWinTax(earnings);
-                        if (tax == other) {
-                            System.out.println("Можете выбрать любую систему налогооблажения" + earnings);
-                            System.out.println("Налог:\t" + tax + "\tРублей");
+                case 3:
+                    int tax = taxEarningsMinusSpendings(earnings, spending);
+                    int other = calculateWinTax(earnings);
+                    if (tax == other) {
+                        System.out.println("Можете выбрать любую систему налогооблажения " + earnings);
+                        System.out.println("Налог: " + tax + " Рублей");
 
-                        } else if (other < tax) {
-                            int taxDeduction = tax - other;
-                            System.out.println("Рекомендуем УСН доходы");
-                            System.out.println("Ваш налог составит:\t" + other + "\tРублей");
-                            System.out.println("Налог на другой системе:\t" + other);
-                            System.out.println("Экономия\t" + taxDeduction);
-                        } else {
-                            int savings = other - tax;
-                            System.out.println("Рекомендуем УСН доход минус расход");
-                            System.out.println("Выш налог составит\t" + tax + "\tРублей");
-                            System.out.println("Налог на системе УСН доход\t" + other);
-                            System.out.println("Экономия\t" + savings + "Рублей");
-                        }
-                        break;
+                    } else if (other < tax) {
+                        int taxDeduction = tax - other;
+                        System.out.println("Рекомендуем УСН доходы");
+                        System.out.println("Ваш налог составит: " + other + " Рублей");
+                        System.out.println("Налог на другой системе: " + tax);
+                        System.out.println("Экономия " + taxDeduction + " рублей");
+                    } else {
+                        int savings = other - tax;
+                        System.out.println("Рекомендуем УСН доход минус расход");
+                        System.out.println("Выш налог составит " + tax + " Рублей");
+                        System.out.println("Налог на системе УСН доход " + other);
+                        System.out.println("Экономия " + savings + " Рублей");
+                    }
+                    break;
+                default:
+                    System.out.println("Такой операции нет");
 
-                }
             }
         }
+    }
+
     public static int taxEarningsMinusSpendings(int earnings, int spending) {
         int tax = (earnings - spending) * 15 / 100;
         if (tax >= 0) {
@@ -72,12 +75,16 @@ public class Main {
         }
     }
 
-    public static final int TAX_OTHER = 6 / 100;
-    public static int calculateWinTax ( int earnings){
-        int minTax = earnings * TAX_OTHER;
-        return minTax;
+    public static int calculateWinTax(int earnings) {
+        int taxCal = earnings * 6 / 100;
+        if (taxCal >= 0) {
+            return taxCal;
+        } else {
+            return 0;
+        }
+        }
     }
-    }
+
 
 
 
