@@ -7,8 +7,9 @@ public class Main {
         int earnings = 0; // Доход
         int spending = 0; // Расход
 
+        // Цикл
         while (true) {
-
+            // Вывод операции на консоль
             System.out.println("1. Введите новый доход:");
             System.out.println("2. Введите новый расход:");
             System.out.println("3. Выбрать систему налогообложения:");
@@ -16,12 +17,13 @@ public class Main {
 
             String input = scanner.nextLine();
 
+            // переменная  содержащая строковое значение и сравнение
             if ("end".equals(input)) {
                 System.out.println("Программа завершина.");
                 break;
 
             }
-
+            // Преобразование строки в примитивный тип данных
             int operation = Integer.parseInt(input);
             switch (operation) {
                 case 1:
@@ -38,7 +40,7 @@ public class Main {
                     spending += con;
                     break;
 
-                case 3:
+                case 3:             // условия проверок УСН и выводов
                     int tax = taxEarningsMinusSpendings(earnings, spending);
                     int other = calculateWinTax(earnings);
                     if (tax == other) {
@@ -51,6 +53,7 @@ public class Main {
                         System.out.println("Ваш налог составит: " + other + " Рублей");
                         System.out.println("Налог на другой системе: " + tax);
                         System.out.println("Экономия " + taxDeduction + " рублей");
+
                     } else {
                         int savings = other - tax;
                         System.out.println("Рекомендуем УСН доход минус расход");
@@ -65,7 +68,7 @@ public class Main {
             }
         }
     }
-
+         //Метод расчёта УСН доход минус расход
     public static int taxEarningsMinusSpendings(int earnings, int spending) {
         int tax = (earnings - spending) * 15 / 100;
         if (tax >= 0) {
@@ -74,7 +77,7 @@ public class Main {
             return 0;
         }
     }
-
+        // Медот расчёт УСН доход
     public static int calculateWinTax(int earnings) {
         int taxCal = earnings * 6 / 100;
         if (taxCal >= 0) {
